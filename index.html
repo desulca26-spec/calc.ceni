@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Калькулятор цены </title>
+<title>Калькулятор цены</title>
 <style>
   :root{--bg:#ffffff;--card:#f7f7f5;--txt:#37352f;--mut:#787774;--brd:#e9e9e7;--acc:#2383e2;--abg:#e8f2fc;--inp:#ffffff}
-  @media(prefers-color-scheme:dark){:root{--bg:#191919;--card:#202020;--txt:#ebebea;--mut:#9b9a97;--brd:#2f2f2f;--acc:#529cca;--abg:#1d2e3d;--inp:#252525}}
+  body.dark{--bg:#191919;--card:#202020;--txt:#ebebea;--mut:#9b9a97;--brd:#2f2f2f;--acc:#529cca;--abg:#1d2e3d;--inp:#252525}
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  body{margin:0;padding:12px;background:var(--bg);color:var(--txt);display:flex;justify-content:center}
+  body{margin:0;padding:12px;background:var(--bg);color:var(--txt);display:flex;justify-content:center;transition:background .2s,color .2s}
   .calc{width:100%;max-width:450px;background:var(--card);border:1px solid var(--brd);border-radius:10px;padding:16px}
   .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:6px}
   h2{margin:0;font-size:15px;font-weight:600}
-  .cnt{display:flex;gap:4px}
-  .cb,.rb{border:1px solid var(--brd);background:var(--inp);border-radius:6px;cursor:pointer;color:var(--txt)}
-  .cb{padding:4px 7px;font-size:11px}
+  .cnt{display:flex;gap:4px;align-items:center}
+  .cb,.rb,.th{border:1px solid var(--brd);background:var(--inp);border-radius:6px;cursor:pointer;color:var(--txt)}
+  .cb{padding:4px 6px;font-size:11px}
+  .th{padding:3px 6px;font-size:12px;line-height:1.2}
   .cb.on,.rb.on{border-color:var(--acc);background:var(--abg);color:var(--acc);font-weight:600}
   .tabs{display:flex;gap:5px;margin-bottom:12px;background:var(--brd);padding:3px;border-radius:7px}
   .tab{flex:1;border:none;background:transparent;padding:6px;font-size:12px;color:var(--mut);border-radius:5px;cursor:pointer}
@@ -39,12 +40,13 @@
 <body>
 <div class="calc">
   <div class="top">
-    <h2>Калькулятор цены </h2>
+    <h2>Калькулятор цены</h2>
     <div class="cnt">
       <button class="cb on" onclick="setC('RU',this)">RU ₽</button>
       <button class="cb" onclick="setC('KZ',this)">KZ ₸</button>
       <button class="cb" onclick="setC('UA',this)">UA ₴</button>
       <button class="cb" onclick="setC('INT',this)">INT $</button>
+      <button class="th" id="tbtn" onclick="tgTh()" title="Сменить тему">🌙</button>
     </div>
   </div>
   <div class="tabs">
@@ -98,6 +100,8 @@ const D={
   INT:{c:'$',a:100,p:[['Stripe (2.9% + 0.30$)',2.9,0.3,'add'],['PayPal (3.49% + 0.49$)',3.49,0.49,'add'],['Lemon Squeezy / Gumroad (5% + 0.50$)',5,0.5,'add'],['Свой тариф',0,0,'add']]}
 };
 let cur='RU',md='f',fin=0,tax=4;
+if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){document.body.classList.add('dark');document.getElementById('tbtn').innerText='☀️'}
+function tgTh(){let d=document.body.classList.toggle('dark');document.getElementById('tbtn').innerText=d?'☀️':'🌙'}
 function setC(k,b){cur=k;document.querySelectorAll('.cb').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('amt').value=D[k].a;document.getElementById('flbl').innerText='Фикс ('+D[k].c+')';ul();document.getElementById('pre').innerHTML=D[k].p.map((x,i)=>'<option value="'+i+'">'+x[0]+'</option>').join('');ap()}
 function ap(){let x=D[cur].p[document.getElementById('pre').value];document.getElementById('cm').value=x[1];document.getElementById('fx').value=x[2];document.getElementById('ft').value=x[3];go()}
 function ul(){let c=D[cur].c;document.getElementById('albl').innerText=md==='f'?'Желаемая сумма на руки ('+c+')':'Цена продажи для клиента ('+c+')';document.getElementById('rlbl').innerText=md==='f'?'Выставить клиенту:':'Вы получите на руки:'}
