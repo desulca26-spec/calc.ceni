@@ -3,293 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Универсальный калькулятор платежей и налогов</title>
+<title>Калькулятор платежей</title>
 <style>
-  :root {
-    --bg: #ffffff;
-    --card-bg: #f7f7f5;
-    --text: #37352f;
-    --muted: #787774;
-    --border: #e9e9e7;
-    --accent: #2383e2;
-    --accent-bg: #e8f2fc;
-  }
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-  body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); display: flex; justify-content: center; }
-  .calc { width: 100%; max-width: 460px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
-  h2 { margin: 0; font-size: 15px; font-weight: 600; }
-  .countries { display: flex; gap: 4px; }
-  .c-btn { border: 1px solid var(--border); background: #fff; padding: 4px 8px; border-radius: 5px; font-size: 11px; cursor: pointer; color: var(--text); }
-  .c-btn.active { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); font-weight: 600; }
-  .tabs { display: flex; gap: 6px; margin-bottom: 12px; background: var(--border); padding: 3px; border-radius: 7px; }
-  .tab { flex: 1; border: none; background: transparent; padding: 6px; font-size: 12px; font-weight: 500; color: var(--muted); border-radius: 5px; cursor: pointer; }
-  .tab.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
-  .field { margin-bottom: 10px; }
-  label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-  input[type="number"], select { width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff; color: var(--text); outline: none; }
-  input[type="number"]:focus, select:focus { border-color: var(--accent); }
-  .row { display: flex; gap: 8px; }
-  .row > div { flex: 1; }
-  .tax-row { display: flex; gap: 5px; align-items: center; }
-  .rates { display: flex; gap: 4px; flex: 2.2; }
-  .rate-btn { flex: 1; padding: 7px 2px; border: 1px solid var(--border); background: #fff; border-radius: 6px; font-size: 11px; cursor: pointer; color: var(--text); }
-  .rate-btn.active { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); font-weight: 600; }
-  .custom-tax { flex: 1; min-width: 65px; }
-  .result-box { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-top: 12px; }
-  .main-res { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-  .main-res span { font-size: 12px; color: var(--muted); }
-  .main-res strong { font-size: 19px; color: var(--accent); }
-  .detail { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
-  .copy-btn { width: 100%; margin-top: 10px; padding: 7px; border: 1px solid var(--border); background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer; color: var(--text); }
-  .copy-btn:hover { background: #f1f1ef; }
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  body{margin:0;padding:12px;background:#fff;color:#37352f;display:flex;justify-content:center}
+  .calc{width:100%;max-width:450px;background:#f7f7f5;border:1px solid #e9e9e7;border-radius:10px;padding:16px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:6px}
+  h2{margin:0;font-size:15px;font-weight:600}
+  .cnt{display:flex;gap:4px}
+  .cb,.rb{border:1px solid #e9e9e7;background:#fff;border-radius:6px;cursor:pointer;color:#37352f}
+  .cb{padding:4px 7px;font-size:11px}
+  .cb.on,.rb.on{border-color:#2383e2;background:#e8f2fc;color:#2383e2;font-weight:600}
+  .tabs{display:flex;gap:5px;margin-bottom:12px;background:#e9e9e7;padding:3px;border-radius:7px}
+  .tab{flex:1;border:none;background:transparent;padding:6px;font-size:12px;color:#787774;border-radius:5px;cursor:pointer}
+  .tab.on{background:#fff;color:#37352f;font-weight:500}
+  .fld{margin-bottom:10px}
+  label{display:block;font-size:11px;color:#787774;margin-bottom:3px}
+  input,select{width:100%;padding:7px 8px;border:1px solid #e9e9e7;border-radius:6px;font-size:13px;background:#fff;color:#37352f;outline:none}
+  .row{display:flex;gap:7px}.row>div{flex:1}
+  .trow{display:flex;gap:5px}.rates{display:flex;gap:4px;flex:2}
+  .rb{flex:1;padding:7px 2px;font-size:12px}.ctax{flex:1;min-width:65px}
+  .res{background:#fff;border:1px solid #e9e9e7;border-radius:8px;padding:12px;margin-top:12px}
+  .mres{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid #e9e9e7}
+  .mres span{font-size:12px;color:#787774}.mres strong{font-size:19px;color:#2383e2}
+  .det{display:flex;justify-content:space-between;font-size:11.5px;color:#787774;margin-top:4px}
+  .cp{width:100%;margin-top:10px;padding:7px;border:1px solid #e9e9e7;background:#fff;border-radius:6px;font-size:12px;cursor:pointer}
 </style>
 </head>
 <body>
-
 <div class="calc">
-  <div class="top-bar">
+  <div class="top">
     <h2>Калькулятор платежей</h2>
-    <div class="countries">
-      <button class="c-btn active" onclick="setCountry('RU', this)">RU ₽</button>
-      <button class="c-btn" onclick="setCountry('KZ', this)">KZ ₸</button>
-      <button class="c-btn" onclick="setCountry('UA', this)">UA ₴</button>
-      <button class="c-btn" onclick="setCountry('INT', this)">INT $</button>
+    <div class="cnt">
+      <button class="cb on" onclick="setC('RU',this)">RU ₽</button>
+      <button class="cb" onclick="setC('KZ',this)">KZ ₸</button>
+      <button class="cb" onclick="setC('UA',this)">UA ₴</button>
+      <button class="cb" onclick="setC('INT',this)">INT $</button>
     </div>
   </div>
-
   <div class="tabs">
-    <button class="tab active" onclick="setMode('forward', this)">Узнать цену для клиента</button>
-    <button class="tab" onclick="setMode('reverse', this)">Узнать сумму на руки</button>
+    <button class="tab on" onclick="setM('f',this)">Узнать цену для клиента</button>
+    <button class="tab" onclick="setM('r',this)">Узнать сумму на руки</button>
   </div>
-
-  <div class="field">
-    <label id="amount-label">Желаемая сумма на руки (₽)</label>
-    <input type="number" id="amount" value="10000" min="0" step="100" oninput="calculate()">
+  <div class="fld">
+    <label id="albl">Желаемая сумма на руки (₽)</label>
+    <input type="number" id="amt" value="10000" min="0" step="100" oninput="go()">
   </div>
-
-  <div class="field">
+  <div class="fld">
     <label>Быстрый выбор платёжного сервиса</label>
-    <select id="preset-select" onchange="applyPreset()"></select>
+    <select id="pre" onchange="ap()"></select>
   </div>
-
-  <div class="row field">
-    <div>
-      <label>Комиссия (%)</label>
-      <input type="number" id="comm" value="3.8" min="0" max="50" step="0.1" oninput="calculate()">
-    </div>
-    <div>
-      <label id="fix-label">Фикс (₽)</label>
-      <input type="number" id="fix-val" value="0" min="0" step="1" oninput="calculate()">
-    </div>
-    <div>
-      <label>Тип фикса</label>
-      <select id="fix-type" onchange="calculate()">
-        <option value="add">+ Фикс к %</option>
-        <option value="min">Мин. порог</option>
-      </select>
-    </div>
+  <div class="row fld">
+    <div><label>Комиссия (%)</label><input type="number" id="cm" value="3.8" step="0.1" oninput="go()"></div>
+    <div><label id="flbl">Фикс (₽)</label><input type="number" id="fx" value="0" step="1" oninput="go()"></div>
+    <div><label>Тип фикса</label><select id="ft" onchange="go()"><option value="add">+ Фикс к %</option><option value="min">Мин. порог</option></select></div>
   </div>
-
-  <div class="field">
+  <div class="fld">
     <label>Налог (% — выберите или впишите свой)</label>
-    <div class="tax-row">
-      <div class="rates" id="tax-buttons"></div>
-      <input type="number" class="custom-tax" id="tax-input" value="4" min="0" max="50" step="0.1" placeholder="Своя %" oninput="onCustomTax()">
+    <div class="trow">
+      <div class="rates">
+        <button class="rb" onclick="setT(3,this)">3%</button>
+        <button class="rb on" onclick="setT(4,this)">4%</button>
+        <button class="rb" onclick="setT(6,this)">6%</button>
+      </div>
+      <input type="number" class="ctax" id="tx" value="4" step="0.1" placeholder="Свой %" oninput="cT()">
     </div>
   </div>
-
-  <div class="result-box">
-    <div class="main-res">
-      <span id="res-label">Выставить клиенту:</span>
-      <strong id="res-value">10 846 ₽</strong>
-    </div>
-    <div class="detail">
-      <span>Комиссия сервиса:</span>
-      <span id="res-comm">412 ₽</span>
-    </div>
-    <div class="detail">
-      <span>Налог (от полной суммы):</span>
-      <span id="res-tax">434 ₽</span>
-    </div>
-    <div class="detail">
-      <span>Итого удержания:</span>
-      <span id="res-loss">7.8% (846 ₽)</span>
-    </div>
-    <button class="copy-btn" onclick="copyResult()">Скопировать итоговую сумму</button>
+  <div class="res">
+    <div class="mres"><span id="rlbl">Выставить клиенту:</span><strong id="rv">10 846 ₽</strong></div>
+    <div class="det"><span>Комиссия сервиса:</span><span id="rc">412 ₽</span></div>
+    <div class="det"><span>Налог (от полной суммы):</span><span id="rt">434 ₽</span></div>
+    <div class="det"><span>Итого удержания:</span><span id="rl">7.8% (846 ₽)</span></div>
+    <button class="cp" onclick="cp()">Скопировать итоговую сумму</button>
   </div>
 </div>
-
 <script>
-  const DATA = {
-    RU: {
-      curr: '₽', defaultAmount: 10000, defaultTax: 4,
-      taxes: [3, 4, 6, 8],
-      presets: [
-        { name: 'Prodamus / РФ карты и СБП (3.8%)', comm: 3.8, fix: 0, type: 'add' },
-        { name: 'Prodamus / Зарубежные карты (10%, мин. 100 ₽)', comm: 10, fix: 100, type: 'min' },
-        { name: 'ЮKassa / Карты + чек (2.8% + 1%)', comm: 3.8, fix: 0, type: 'add' },
-        { name: 'ЮKassa / Robokassa СБП (0.7%)', comm: 0.7, fix: 0, type: 'add' },
-        { name: 'Robokassa / Самозанятые карты (3.9%)', comm: 3.9, fix: 0, type: 'add' },
-        { name: 'Тинькофф / Модульбанк (2.7%, мин. 5 ₽)', comm: 2.7, fix: 5, type: 'min' },
-        { name: 'Свой тариф (ввести вручную)', comm: 0, fix: 0, type: 'add' }
-      ]
-    },
-    KZ: {
-      curr: '₸', defaultAmount: 50000, defaultTax: 3,
-      taxes: [1, 3, 4, 10],
-      presets: [
-        { name: 'Kaspi Pay / Kaspi QR (0.95%)', comm: 0.95, fix: 0, type: 'add' },
-        { name: 'Freedom Pay / Карты РК (2.9%)', comm: 2.9, fix: 0, type: 'add' },
-        { name: 'CloudPayments KZ / Карты (3.2%, мин. 50 ₸)', comm: 3.2, fix: 50, type: 'min' },
-        { name: 'Зарубежные карты KZ (3.9%)', comm: 3.9, fix: 0, type: 'add' },
-        { name: 'Свой тариф (ввести вручную)', comm: 0, fix: 0, type: 'add' }
-      ]
-    },
-    UA: {
-      curr: '₴', defaultAmount: 5000, defaultTax: 6,
-      taxes: [2, 5, 6, 19.5],
-      presets: [
-        { name: 'Plata by mono / Карты УА (1.3%)', comm: 1.3, fix: 0, type: 'add' },
-        { name: 'LiqPay / ПриватБанк (1.5%)', comm: 1.5, fix: 0, type: 'add' },
-        { name: 'WayForPay / Fondy (2.2%)', comm: 2.2, fix: 0, type: 'add' },
-        { name: 'Зарубежные карты УА (2.5%)', comm: 2.5, fix: 0, type: 'add' },
-        { name: 'Свой тариф (ввести вручную)', comm: 0, fix: 0, type: 'add' }
-      ]
-    },
-    INT: {
-      curr: '$', defaultAmount: 100, defaultTax: 4,
-      taxes: [0, 4, 6, 15],
-      presets: [
-        { name: 'Stripe / Карты (2.9% + 0.30$)', comm: 2.9, fix: 0.3, type: 'add' },
-        { name: 'PayPal / Коммерческий (3.49% + 0.49$)', comm: 3.49, fix: 0.49, type: 'add' },
-        { name: 'Lemon Squeezy / Gumroad (5% + 0.50$)', comm: 5.0, fix: 0.5, type: 'add' },
-        { name: 'Свой тариф (ввести вручную)', comm: 0, fix: 0, type: 'add' }
-      ]
-    }
-  };
-
-  let currentCountry = 'RU';
-  let mode = 'forward';
-  let finalAmount = 0;
-
-  function setCountry(code, btn) {
-    currentCountry = code;
-    document.querySelectorAll('.c-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    const cfg = DATA[code];
-    document.getElementById('amount').value = cfg.defaultAmount;
-    document.getElementById('fix-label').innerText = `Фикс (${cfg.curr})`;
-    updateLabels();
-
-    const sel = document.getElementById('preset-select');
-    sel.innerHTML = cfg.presets.map((p, i) => `<option value="${i}">${p.name}</option>`).join('');
-
-    const taxBox = document.getElementById('tax-buttons');
-    taxBox.innerHTML = cfg.taxes.map(t =>
-      `<button class="rate-btn ${t === cfg.defaultTax ? 'active' : ''}" onclick="setTax(${t}, this)">${t}%</button>`
-    ).join('');
-    document.getElementById('tax-input').value = cfg.defaultTax;
-
-    applyPreset();
-  }
-
-  function applyPreset() {
-    const idx = document.getElementById('preset-select').value;
-    const p = DATA[currentCountry].presets[idx];
-    if (!p) return;
-    document.getElementById('comm').value = p.comm;
-    document.getElementById('fix-val').value = p.fix;
-    document.getElementById('fix-type').value = p.type;
-    calculate();
-  }
-
-  function updateLabels() {
-    const c = DATA[currentCountry].curr;
-    document.getElementById('amount-label').innerText = mode === 'forward'
-      ? `Желаемая сумма на руки (${c})`
-      : `Цена продажи для клиента (${c})`;
-    document.getElementById('res-label').innerText = mode === 'forward'
-      ? 'Выставить клиенту:'
-      : 'Вы получите на руки:';
-  }
-
-  function setMode(newMode, btn) {
-    mode = newMode;
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
-    updateLabels();
-    calculate();
-  }
-
-  function setTax(rate, btn) {
-document.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
-document.getElementById('tax-input').value = rate;
-calculate();
-}
-function onCustomTax() {
-document.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('active'));
-calculate();
-}
-function fmt(num) {
-const c = DATA[currentCountry].curr;
-const isInt = currentCountry === 'INT';
-const val = isInt ? Number(num.toFixed(2)) : Math.round(num);
-return val.toLocaleString('ru-RU') + ' ' + c;
-}
-function calculate() {
-const val = parseFloat(document.getElementById('amount').value) || 0;
-const cRate = (parseFloat(document.getElementById('comm').value) || 0) / 100;
-const tRate = (parseFloat(document.getElementById('tax-input').value) || 0) / 100;
-const fix = parseFloat(document.getElementById('fix-val').value) || 0;
-const fixType = document.getElementById('fix-type').value;
-if (cRate + tRate >= 1 || tRate >= 1) return;
-let clientPrice = 0, commSum = 0, taxSum = 0, netIncome = 0;
-if (mode === 'forward') {
-netIncome = val;
-if (fixType === 'add') {
-clientPrice = (val + fix) / (1 - cRate - tRate);
-commSum = clientPrice * cRate + fix;
-} else {
-const pPercent = val / (1 - cRate - tRate);
-if (pPercent * cRate >= fix) {
-clientPrice = pPercent;
-commSum = clientPrice * cRate;
-} else {
-clientPrice = (val + fix) / (1 - tRate);
-commSum = fix;
-}
-}
-taxSum = clientPrice * tRate;
-finalAmount = currentCountry === 'INT' ? Number(clientPrice.toFixed(2)) : Math.round(clientPrice);
-} else {
-clientPrice = val;
-if (fixType === 'add') {
-commSum = clientPrice > 0 ? (clientPrice * cRate + fix) : 0;
-} else {
-commSum = clientPrice > 0 ? Math.max(clientPrice * cRate, fix) : 0;
-}
-taxSum = clientPrice * tRate;
-netIncome = Math.max(0, clientPrice - commSum - taxSum);
-finalAmount = currentCountry === 'INT' ? Number(netIncome.toFixed(2)) : Math.round(netIncome);
-}
-const totalLoss = commSum + taxSum;
-const effPct = clientPrice > 0 ? ((totalLoss / clientPrice) * 100).toFixed(1) : '0.0';
-document.getElementById('res-value').innerText = fmt(finalAmount);
-document.getElementById('res-comm').innerText = fmt(commSum);
-document.getElementById('res-tax').innerText = fmt(taxSum);
-document.getElementById('res-loss').innerText = ${effPct}% (${fmt(totalLoss)});
-}
-function copyResult() {
-navigator.clipboard.writeText(finalAmount);
-const btn = document.querySelector('.copy-btn');
-btn.innerText = 'Скопировано!';
-setTimeout(() => btn.innerText = 'Скопировать итоговую сумму', 1500);
-}
-setCountry('RU', document.querySelector('.c-btn'));
-  <FollowUp>
-Нужно ли добавить в список пресетов **ещё какие-то конкретные сервисы** или поменять дизайн (например, добавить **кнопку переключения тёмной/светлой темы**, чтобы друзьям было удобно пользоваться с телефона)?
-</FollowUp>
-
+const D={
+  RU:{c:'₽',a:10000,p:[['Prodamus / РФ и СБП (3.8%)',3.8,0,'add'],['Prodamus / Зарубежные (10%, мин. 100₽)',10,100,'min'],['ЮKassa / Карты + чек (3.8%)',3.8,0,'add'],['ЮKassa / Robokassa СБП (0.7%)',0.7,0,'add'],['Robokassa / Самозанятые (3.9%)',3.9,0,'add'],['Тинькофф / Модуль (2.7%, мин. 5₽)',2.7,5,'min'],['Свой тариф',0,0,'add']]},
+  KZ:{c:'₸',a:50000,p:[['Kaspi Pay / QR (0.95%)',0.95,0,'add'],['Freedom Pay / Карты РК (2.9%)',2.9,0,'add'],['CloudPayments KZ (3.2%, мин. 50₸)',3.2,50,'min'],['Зарубежные карты KZ (3.9%)',3.9,0,'add'],['Свой тариф',0,0,'add']]},
+  UA:{c:'₴',a:5000,p:[['Plata by mono (1.3%)',1.3,0,'add'],['LiqPay / ПриватБанк (1.5%)',1.5,0,'add'],['WayForPay / Fondy (2.2%)',2.2,0,'add'],['Зарубежные карты УА (2.5%)',2.5,0,'add'],['Свой тариф',0,0,'add']]},
+  INT:{c:'$',a:100,p:[['Stripe (2.9% + 0.30$)',2.9,0.3,'add'],['PayPal (3.49% + 0.49$)',3.49,0.49,'add'],['Lemon Squeezy / Gumroad (5% + 0.50$)',5,0.5,'add'],['Свой тариф',0,0,'add']]}
+};
+let cur='RU',md='f',fin=0;
+function setC(k,b){cur=k;document.querySelectorAll('.cb').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('amt').value=D[k].a;document.getElementById('flbl').innerText='Фикс ('+D[k].c+')';ul();document.getElementById('pre').innerHTML=D[k].p.map((x,i)=>'<option value="'+i+'">'+x[0]+'</option>').join('');ap()}
+function ap(){let x=D[cur].p[document.getElementById('pre').value];document.getElementById('cm').value=x[1];document.getElementById('fx').value=x[2];document.getElementById('ft').value=x[3];go()}
+function ul(){let c=D[cur].c;document.getElementById('albl').innerText=md==='f'?'Желаемая сумма на руки ('+c+')':'Цена продажи для клиента ('+c+')';document.getElementById('rlbl').innerText=md==='f'?'Выставить клиенту:':'Вы получите на руки:'}
+function setM(m,b){md=m;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');ul();go()}
+function setT(r,b){document.querySelectorAll('.rb').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('tx').value=r;go()}
+function cT(){document.querySelectorAll('.rb').forEach(x=>x.classList.remove('on'));go()}
+function fmt(n){let v=cur==='INT'?Number(n.toFixed(2)):Math.round(n);return v.toLocaleString('ru-RU')+' '+D[cur].c}
+function go(){let v=+document.getElementById('amt').value||0,cr=(+document.getElementById('cm').value||0)/100,tr=(+document.getElementById('tx').value||0)/100,fx=+document.getElementById('fx').value||0,ft=document.getElementById('ft').value;if(cr+tr>=1||tr>=1)return;let cp=0,cs=0,ts=0,ni=0;if(md==='f'){if(ft==='add'){cp=(v+fx)/(1-cr-tr);cs=cp*cr+fx}else{let p=v/(1-cr-tr);if(p*cr>=fx){cp=p;cs=cp*cr}else{cp=(v+fx)/(1-tr);cs=fx}}ts=cp*tr;fin=cur==='INT'?Number(cp.toFixed(2)):Math.round(cp)}else{cp=v;cs=cp>0?(ft==='add'?cp*cr+fx:Math.max(cp*cr,fx)):0;ts=cp*tr;ni=Math.max(0,cp-cs-ts);fin=cur==='INT'?Number(ni.toFixed(2)):Math.round(ni)}let tl=cs+ts,ep=cp>0?((tl/cp)*100).toFixed(1):'0.0';document.getElementById('rv').innerText=fmt(fin);document.getElementById('rc').innerText=fmt(cs);document.getElementById('rt').innerText=fmt(ts);document.getElementById('rl').innerText=ep+'% ('+fmt(tl)+')'}
+function cp(){navigator.clipboard.writeText(fin);let b=document.querySelector('.cp');b.innerText='Скопировано!';setTimeout(()=>b.innerText='Скопировать итоговую сумму',1500)}
+setC('RU',document.querySelector('.cb'));
+</script>
+</body>
+</html>
