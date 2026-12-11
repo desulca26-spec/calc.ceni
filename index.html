@@ -3,31 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Калькулятор платежей</title>
+<title>Калькулятор цены </title>
 <style>
+  :root{--bg:#ffffff;--card:#f7f7f5;--txt:#37352f;--mut:#787774;--brd:#e9e9e7;--acc:#2383e2;--abg:#e8f2fc;--inp:#ffffff}
+  @media(prefers-color-scheme:dark){:root{--bg:#191919;--card:#202020;--txt:#ebebea;--mut:#9b9a97;--brd:#2f2f2f;--acc:#529cca;--abg:#1d2e3d;--inp:#252525}}
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  body{margin:0;padding:12px;background:#fff;color:#37352f;display:flex;justify-content:center}
-  .calc{width:100%;max-width:450px;background:#f7f7f5;border:1px solid #e9e9e7;border-radius:10px;padding:16px}
+  body{margin:0;padding:12px;background:var(--bg);color:var(--txt);display:flex;justify-content:center}
+  .calc{width:100%;max-width:450px;background:var(--card);border:1px solid var(--brd);border-radius:10px;padding:16px}
   .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:6px}
   h2{margin:0;font-size:15px;font-weight:600}
   .cnt{display:flex;gap:4px}
-  .cb,.rb{border:1px solid #e9e9e7;background:#fff;border-radius:6px;cursor:pointer;color:#37352f}
+  .cb,.rb{border:1px solid var(--brd);background:var(--inp);border-radius:6px;cursor:pointer;color:var(--txt)}
   .cb{padding:4px 7px;font-size:11px}
-  .cb.on,.rb.on{border-color:#2383e2;background:#e8f2fc;color:#2383e2;font-weight:600}
-  .tabs{display:flex;gap:5px;margin-bottom:12px;background:#e9e9e7;padding:3px;border-radius:7px}
-  .tab{flex:1;border:none;background:transparent;padding:6px;font-size:12px;color:#787774;border-radius:5px;cursor:pointer}
-  .tab.on{background:#fff;color:#37352f;font-weight:500}
+  .cb.on,.rb.on{border-color:var(--acc);background:var(--abg);color:var(--acc);font-weight:600}
+  .tabs{display:flex;gap:5px;margin-bottom:12px;background:var(--brd);padding:3px;border-radius:7px}
+  .tab{flex:1;border:none;background:transparent;padding:6px;font-size:12px;color:var(--mut);border-radius:5px;cursor:pointer}
+  .tab.on{background:var(--inp);color:var(--txt);font-weight:500}
   .fld{margin-bottom:10px}
-  label{display:block;font-size:11px;color:#787774;margin-bottom:3px}
-  input,select{width:100%;padding:7px 8px;border:1px solid #e9e9e7;border-radius:6px;font-size:13px;background:#fff;color:#37352f;outline:none}
+  label{display:block;font-size:11px;color:var(--mut);margin-bottom:3px}
+  input,select{width:100%;padding:7px 8px;border:1px solid var(--brd);border-radius:6px;font-size:13px;background:var(--inp);color:var(--txt);outline:none}
+  input::placeholder{color:var(--mut)}
   .row{display:flex;gap:7px}.row>div{flex:1}
   .trow{display:flex;gap:5px}.rates{display:flex;gap:4px;flex:2}
   .rb{flex:1;padding:7px 2px;font-size:12px}.ctax{flex:1;min-width:65px}
-  .res{background:#fff;border:1px solid #e9e9e7;border-radius:8px;padding:12px;margin-top:12px}
-  .mres{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid #e9e9e7}
-  .mres span{font-size:12px;color:#787774}.mres strong{font-size:19px;color:#2383e2}
-  .det{display:flex;justify-content:space-between;font-size:11.5px;color:#787774;margin-top:4px}
-  .cp{width:100%;margin-top:10px;padding:7px;border:1px solid #e9e9e7;background:#fff;border-radius:6px;font-size:12px;cursor:pointer}
+  .res{background:var(--inp);border:1px solid var(--brd);border-radius:8px;padding:12px;margin-top:12px}
+  .mres{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid var(--brd)}
+  .mres span{font-size:12px;color:var(--mut)}.mres strong{font-size:19px;color:var(--acc)}
+  .det{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:4px}
+  .btns{display:flex;gap:6px;margin-top:10px}
+  .cp{flex:1;padding:7px;border:1px solid var(--brd);background:var(--card);color:var(--txt);border-radius:6px;font-size:12px;cursor:pointer}
+  .ftr{margin-top:12px;padding:10px 12px;background:var(--abg);border:1px solid var(--brd);border-radius:8px;font-size:11.5px;color:var(--txt);line-height:1.45;text-align:center}
+  .ftr a{display:inline-block;margin-top:5px;color:var(--acc);font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
@@ -66,7 +72,7 @@
         <button class="rb on" onclick="setT(4,this)">4%</button>
         <button class="rb" onclick="setT(6,this)">6%</button>
       </div>
-      <input type="number" class="ctax" id="tx" value="4" step="0.1" placeholder="Свой %" oninput="cT()">
+      <input type="number" class="ctax" id="tx" step="0.1" placeholder="свой" oninput="cT()">
     </div>
   </div>
   <div class="res">
@@ -74,7 +80,14 @@
     <div class="det"><span>Комиссия сервиса:</span><span id="rc">412 ₽</span></div>
     <div class="det"><span>Налог (от полной суммы):</span><span id="rt">434 ₽</span></div>
     <div class="det"><span>Итого удержания:</span><span id="rl">7.8% (846 ₽)</span></div>
-    <button class="cp" onclick="cp()">Скопировать итоговую сумму</button>
+    <div class="btns">
+      <button class="cp" id="b1" onclick="cp(fin,'b1','Скопировать сумму')">Скопировать сумму</button>
+      <button class="cp" id="b2" onclick="cp(location.href,'b2','Поделиться ссылкой')">Поделиться ссылкой</button>
+    </div>
+  </div>
+  <div class="ftr">
+    Калькулятор создан Аллой — экспертом по эффективности и тайм-менеджменту.<br>
+    <a href="https://t.me" target="_blank" rel="noopener">Подписаться на канал @life_lab_alla и забрать эфир о том, как устроен наш мозг в контексте планирования →</a>
   </div>
 </div>
 <script>
@@ -84,16 +97,16 @@ const D={
   UA:{c:'₴',a:5000,p:[['Plata by mono (1.3%)',1.3,0,'add'],['LiqPay / ПриватБанк (1.5%)',1.5,0,'add'],['WayForPay / Fondy (2.2%)',2.2,0,'add'],['Зарубежные карты УА (2.5%)',2.5,0,'add'],['Свой тариф',0,0,'add']]},
   INT:{c:'$',a:100,p:[['Stripe (2.9% + 0.30$)',2.9,0.3,'add'],['PayPal (3.49% + 0.49$)',3.49,0.49,'add'],['Lemon Squeezy / Gumroad (5% + 0.50$)',5,0.5,'add'],['Свой тариф',0,0,'add']]}
 };
-let cur='RU',md='f',fin=0;
+let cur='RU',md='f',fin=0,tax=4;
 function setC(k,b){cur=k;document.querySelectorAll('.cb').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('amt').value=D[k].a;document.getElementById('flbl').innerText='Фикс ('+D[k].c+')';ul();document.getElementById('pre').innerHTML=D[k].p.map((x,i)=>'<option value="'+i+'">'+x[0]+'</option>').join('');ap()}
 function ap(){let x=D[cur].p[document.getElementById('pre').value];document.getElementById('cm').value=x[1];document.getElementById('fx').value=x[2];document.getElementById('ft').value=x[3];go()}
 function ul(){let c=D[cur].c;document.getElementById('albl').innerText=md==='f'?'Желаемая сумма на руки ('+c+')':'Цена продажи для клиента ('+c+')';document.getElementById('rlbl').innerText=md==='f'?'Выставить клиенту:':'Вы получите на руки:'}
 function setM(m,b){md=m;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');ul();go()}
-function setT(r,b){document.querySelectorAll('.rb').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('tx').value=r;go()}
-function cT(){document.querySelectorAll('.rb').forEach(x=>x.classList.remove('on'));go()}
+function setT(r,b){tax=r;document.querySelectorAll('.rb').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('tx').value='';go()}
+function cT(){document.querySelectorAll('.rb').forEach(x=>x.classList.remove('on'));let v=document.getElementById('tx').value;tax=v===''?0:+v;go()}
 function fmt(n){let v=cur==='INT'?Number(n.toFixed(2)):Math.round(n);return v.toLocaleString('ru-RU')+' '+D[cur].c}
-function go(){let v=+document.getElementById('amt').value||0,cr=(+document.getElementById('cm').value||0)/100,tr=(+document.getElementById('tx').value||0)/100,fx=+document.getElementById('fx').value||0,ft=document.getElementById('ft').value;if(cr+tr>=1||tr>=1)return;let cp=0,cs=0,ts=0,ni=0;if(md==='f'){if(ft==='add'){cp=(v+fx)/(1-cr-tr);cs=cp*cr+fx}else{let p=v/(1-cr-tr);if(p*cr>=fx){cp=p;cs=cp*cr}else{cp=(v+fx)/(1-tr);cs=fx}}ts=cp*tr;fin=cur==='INT'?Number(cp.toFixed(2)):Math.round(cp)}else{cp=v;cs=cp>0?(ft==='add'?cp*cr+fx:Math.max(cp*cr,fx)):0;ts=cp*tr;ni=Math.max(0,cp-cs-ts);fin=cur==='INT'?Number(ni.toFixed(2)):Math.round(ni)}let tl=cs+ts,ep=cp>0?((tl/cp)*100).toFixed(1):'0.0';document.getElementById('rv').innerText=fmt(fin);document.getElementById('rc').innerText=fmt(cs);document.getElementById('rt').innerText=fmt(ts);document.getElementById('rl').innerText=ep+'% ('+fmt(tl)+')'}
-function cp(){navigator.clipboard.writeText(fin);let b=document.querySelector('.cp');b.innerText='Скопировано!';setTimeout(()=>b.innerText='Скопировать итоговую сумму',1500)}
+function go(){let v=+document.getElementById('amt').value||0,cr=(+document.getElementById('cm').value||0)/100,tr=tax/100,fx=+document.getElementById('fx').value||0,ft=document.getElementById('ft').value;if(cr+tr>=1||tr>=1)return;let cp=0,cs=0,ts=0,ni=0;if(md==='f'){if(ft==='add'){cp=(v+fx)/(1-cr-tr);cs=cp*cr+fx}else{let p=v/(1-cr-tr);if(p*cr>=fx){cp=p;cs=cp*cr}else{cp=(v+fx)/(1-tr);cs=fx}}ts=cp*tr;fin=cur==='INT'?Number(cp.toFixed(2)):Math.round(cp)}else{cp=v;cs=cp>0?(ft==='add'?cp*cr+fx:Math.max(cp*cr,fx)):0;ts=cp*tr;ni=Math.max(0,cp-cs-ts);fin=cur==='INT'?Number(ni.toFixed(2)):Math.round(ni)}let tl=cs+ts,ep=cp>0?((tl/cp)*100).toFixed(1):'0.0';document.getElementById('rv').innerText=fmt(fin);document.getElementById('rc').innerText=fmt(cs);document.getElementById('rt').innerText=fmt(ts);document.getElementById('rl').innerText=ep+'% ('+fmt(tl)+')'}
+function cp(val,id,txt){navigator.clipboard.writeText(val);let b=document.getElementById(id);b.innerText='Скопировано!';setTimeout(()=>b.innerText=txt,1500)}
 setC('RU',document.querySelector('.cb'));
 </script>
 </body>
